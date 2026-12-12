@@ -129,7 +129,7 @@ class ViolationEndpointTest extends TestCase
 
         $this->get(route('reports.index'))
             ->assertOk()
-            ->assertSee('OpenStreetMap locations')
+            ->assertSee('Violation locations')
             ->assertSee('data-leaflet-map="report"', false)
             ->assertSee('tile.openstreetmap.org')
             ->assertSee('window.tomecoReportMapPoints', false)

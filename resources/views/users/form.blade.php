@@ -41,13 +41,25 @@
                     </select>
                 </label>
             @endif
-            <label>Password {{ $user->exists ? '(leave blank to keep)' : '*' }}
-                <input type="password" name="password" {{ $user->exists ? '' : 'required' }} minlength="12" autocomplete="new-password">
-            </label>
-            <label>Confirm password
-                <input type="password" name="password_confirmation" {{ $user->exists ? '' : 'required' }} minlength="12" autocomplete="new-password">
-            </label>
         </div>
+        <fieldset class="account-password">
+            <legend>{{ $user->exists ? 'Reset password' : 'Set password' }}</legend>
+            <p class="muted" id="account-password-help">
+                Use at least 12 characters. {{ $user->exists ? 'Leave both fields blank to keep the current password.' : '' }}
+            </p>
+            <div class="form-grid">
+                <label>New password
+                    <input id="account-password" type="password" name="password" {{ $user->exists ? '' : 'required' }} minlength="12" autocomplete="new-password" aria-describedby="account-password-help">
+                </label>
+                <label>Confirm new password
+                    <input id="account-password-confirmation" type="password" name="password_confirmation" {{ $user->exists ? '' : 'required' }} minlength="12" autocomplete="new-password">
+                </label>
+            </div>
+            <label class="account-password-visibility" hidden>
+                <input type="checkbox" id="show-account-password" aria-controls="account-password account-password-confirmation">
+                Show new password
+            </label>
+        </fieldset>
         <div class="form-actions">
             <button class="btn primary">{{ $user->exists ? 'Save account' : 'Create account' }}</button>
             <a class="btn secondary" href="{{ route('users.index') }}">Cancel</a>
