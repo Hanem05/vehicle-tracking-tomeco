@@ -3,9 +3,8 @@
 @section('content')
 <div class="page-heading">
     <div>
-        <p class="eyebrow">ADMIN OVERVIEW</p>
-        <h1>Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 18 ? 'afternoon' : 'evening') }}, {{ explode(' ', auth()->user()->name)[0] }}.</h1>
-        <p class="muted">Review enforcement activity and manage system operations.</p>
+        <h1>Parking dashboard</h1>
+        <p class="muted">Review tickets, vehicle records, and cases that need follow-up.</p>
     </div>
     <a class="btn primary" href="{{ route('vehicles.scan') }}">Scan vehicle tag</a>
 </div>
@@ -14,7 +13,7 @@
     <a href="{{ route('violations.index') }}" class="metric"><span>Total tickets</span><strong>{{ number_format($ticketCount) }}</strong><small>All recorded violations</small></a>
     <a href="{{ route('violations.index', ['status' => 'issued']) }}" class="metric"><span>Open tickets</span><strong>{{ number_format($openCount) }}</strong><small>Awaiting resolution</small></a>
     <a href="{{ route('vehicles.index') }}" class="metric"><span>Registered vehicles</span><strong>{{ number_format($vehicleCount) }}</strong><small>QR tagged records</small></a>
-    <a href="{{ route('violations.index', ['status' => 'appealed']) }}" class="metric"><span>Appealed</span><strong>{{ number_format($appealCount) }}</strong><small>Require review</small></a>
+    <a href="{{ route('violations.index', ['status' => 'appealed']) }}" class="metric"><span>Appealed tickets</span><strong>{{ number_format($appealCount) }}</strong><small>Require review</small></a>
     <div class="metric compliance-metric"><span>Subpoena review due</span><strong>{{ number_format($subpoenaReviewCount) }}</strong><small>Past the 45-day deadline</small></div>
 </div>
 

@@ -6,7 +6,7 @@
     <a class="link" href="{{ route('vehicles.scan') }}">← Scan a tag</a>
 </div>
 
-<section class="panel form-panel">
+<section class="panel form-panel ticket-editor">
     <form method="post" action="{{ route('violations.store') }}" enctype="multipart/form-data">
         @csrf
         <div class="form-section">
@@ -50,7 +50,7 @@
         </div>
 
         <div class="form-section feature-section">
-            <div class="section-heading"><div><p class="eyebrow">INCIDENT LOCATION</p><h2>Pin it on OpenStreetMap</h2></div></div>
+            <div class="section-heading"><h2>Map location <span class="optional">(optional)</span></h2></div>
             <p class="muted">Click the incident location on the map. The written location remains required for the ticket.</p>
             <div id="incident-map" class="leaflet-map map-picker" data-leaflet-map="picker" data-map-tile-url="{{ config('services.map.tile_url') }}" data-map-attribution="{{ config('services.map.attribution') }}" data-lat="{{ old('latitude') }}" data-lng="{{ old('longitude') }}" aria-label="Select incident location on OpenStreetMap"></div>
             <p class="chart-note" id="incident-map-load-status" aria-live="polite">Loading OpenStreetMap tiles…</p>
@@ -60,8 +60,10 @@
         </div>
 
         <div class="form-section feature-section">
-            <div class="section-heading"><div><p class="eyebrow">DRIVER DETAILS</p><h2>Scan a driver’s license</h2></div></div>
-            <p class="muted">Scan a QR or PDF417 barcode, or enter the details manually. The camera image is processed in this browser and is not uploaded.</p>
+            <div class="section-heading"><h2>Driver details <span class="optional">(optional)</span></h2></div>
+            <p class="muted">Enter the details below or fill them in by scanning the license barcode.</p>
+            <details class="license-options">
+            <summary>Scan a driver’s license</summary>
             <div class="license-scan-tools">
                 <div class="camera-box license-camera-box"><video id="license-video" playsinline muted></video><div class="camera-overlay">Position the license barcode in frame</div></div>
                 <div class="license-scan-controls">
@@ -72,6 +74,7 @@
                     <details id="license-raw-details" hidden><summary>Review decoded barcode text</summary><pre id="license-raw-text"></pre></details>
                 </div>
             </div>
+            </details>
             <div class="form-grid driver-fields">
                 <label>Driver name <span class="optional">optional</span>
                     <input name="driver_name" id="driver-name" value="{{ old('driver_name') }}" maxlength="255" autocomplete="off">

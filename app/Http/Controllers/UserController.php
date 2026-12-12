@@ -44,9 +44,10 @@ class UserController extends Controller
         if ($user->role === 'admin' && $user->is_active && ($data['role'] !== 'admin' || ! $data['is_active']) && User::where('role', 'admin')->where('is_active', true)->count() <= 1) {
             return back()->withErrors(['role' => 'At least one active admin is required.']);
         }
-        if (blank($data['password'] ?? null)) unset($data['password']);
+        $passwordReset = filled($data['password'] ?? null);
+        if (! $passwordReset) unset($data['password']);
         $user->update($data);
         Audit::record('user.updated', $user, $user->role.'; active='.($user->is_active ? 'yes' : 'no'));
-        return redirect()->route('users.index')->with('success', 'User updated.');
+        return redirect()->route('users.index')->with('success', $passwordReset ? 'Account updated and password reset.' : 'User updated.');
     }
 }

@@ -5,6 +5,32 @@ import { parseLicensePayload } from './license-scanner.js';
 import { initializeLeafletMaps } from './leaflet-maps.js';
 import { resolveVehicleQr } from './vehicle-qr.js';
 
+const menuButton = document.querySelector('.workspace-menu-button');
+if (menuButton) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.hidden = false;
+    menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+    });
+}
+
+const showAccountPassword = document.getElementById('show-account-password');
+if (showAccountPassword) {
+    const passwordFields = ['account-password', 'account-password-confirmation']
+        .map((id) => document.getElementById(id));
+
+    const updatePasswordVisibility = () => {
+        for (const field of passwordFields) {
+            field.type = showAccountPassword.checked ? 'text' : 'password';
+        }
+    };
+
+    showAccountPassword.addEventListener('change', updatePasswordVisibility);
+    updatePasswordVisibility();
+    showAccountPassword.parentElement.hidden = false;
+}
+
 const typeSelect = document.getElementById('violation-type');
 const penaltyInput = document.getElementById('penalty-amount');
 if (typeSelect && penaltyInput) {

@@ -3,24 +3,23 @@
 @section('content')
 <div class="page-heading">
     <div>
-        <p class="eyebrow">ENFORCER WORKSPACE</p>
-        <h1>Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 18 ? 'afternoon' : 'evening') }}, {{ explode(' ', auth()->user()->name)[0] }}.</h1>
-        <p class="muted">Search the plate first. Register a vehicle only when it is not already in the registry.</p>
+        <h1>Enforcer workspace</h1>
+        <p class="muted">Look up vehicles and review the tickets you issued.</p>
     </div>
-</div>
-
-<section class="panel enforcer-quick-search">
-    <form class="filter-row" method="get" action="{{ route('vehicles.index') }}">
-        <label for="enforcer-plate-search">Find a vehicle by plate number</label>
-        <input id="enforcer-plate-search" name="search" placeholder="Enter the full plate number" required>
-        <button class="btn primary">Search vehicles</button>
-    </form>
-</section>
-
-<div class="actions enforcer-actions">
-    <a class="btn secondary" href="{{ route('vehicles.scan') }}">Scan vehicle QR</a>
     <a class="btn primary" href="{{ route('violations.create') }}">Issue a ticket</a>
 </div>
+
+<section class="panel enforcer-quick-search" aria-labelledby="vehicle-lookup-heading">
+    <h2 id="vehicle-lookup-heading">Find a vehicle</h2>
+    <p class="muted">Check the registry before registering a vehicle.</p>
+    <form class="filter-row" method="get" action="{{ route('vehicles.index') }}">
+        <label for="enforcer-plate-search">Plate number
+            <input id="enforcer-plate-search" name="search" placeholder="Enter the full plate number" required>
+        </label>
+        <button class="btn primary">Search vehicles</button>
+        <a class="btn secondary" href="{{ route('vehicles.scan') }}">Scan vehicle QR</a>
+    </form>
+</section>
 
 <div class="metrics dashboard-metrics">
     <a href="{{ route('vehicles.index') }}" class="metric"><span>Vehicles registered by you</span><strong>{{ number_format($vehicleCount) }}</strong><small>New vehicle records</small></a>

@@ -7,12 +7,12 @@
 </div>
 
 <section class="panel report-filters">
-    <form class="filter-row" method="get">
+    <form class="filter-row record-filters" method="get">
         <label>From<input type="date" name="from" value="{{ request('from') }}"></label>
         <label>To<input type="date" name="to" value="{{ request('to') }}"></label>
         <label>Violation type<select name="type"><option value="">All types</option>@foreach($types as $type)<option value="{{ $type->id }}" @selected(request('type') == $type->id)>{{ $type->name }}</option>@endforeach</select></label>
         <label>Enforcer<select name="enforcer"><option value="">All staff</option>@foreach($enforcers as $enforcer)<option value="{{ $enforcer->id }}" @selected(request('enforcer') == $enforcer->id)>{{ $enforcer->name }}</option>@endforeach</select></label>
-        <button class="btn secondary">Apply filters</button><a class="link" href="{{ route('reports.index') }}">Clear</a>
+        <button class="btn primary">Apply filters</button><a class="link" href="{{ route('reports.index') }}">Clear filters</a>
     </form>
 </section>
 
@@ -28,7 +28,7 @@
         @forelse($byType as $row)<div class="rank-row"><span class="rank-number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><span>{{ $row->name }}</span><strong>{{ $row->total }}</strong></div>@empty<p class="empty-small">No records in this selection.</p>@endforelse
     </section>
     <section class="panel incident-map-panel">
-        <div class="panel-head"><div><p class="eyebrow">INCIDENT MAP</p><h2>OpenStreetMap locations</h2></div><span class="map-count">{{ number_format($mapPointCount) }} mapped</span></div>
+        <div class="panel-head"><h2>Violation locations</h2><span class="map-count">{{ number_format($mapPointCount) }} mapped</span></div>
             <div id="report-map" class="leaflet-map report-map" data-leaflet-map="report" data-map-tile-url="{{ config('services.map.tile_url') }}" data-map-attribution="{{ config('services.map.attribution') }}" aria-label="OpenStreetMap view of reported parking violations"></div>
             <p class="chart-note" id="report-map-status" aria-live="polite">Loading map…</p>
             <script>window.tomecoReportMapPoints = @js($mapPoints);</script>

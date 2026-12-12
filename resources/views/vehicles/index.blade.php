@@ -13,9 +13,12 @@
 </div>
 
 <section class="panel">
-    <form class="filter-row" method="get" action="{{ route('vehicles.index') }}">
-        <input id="vehicle-search" name="search" value="{{ $search }}" aria-label="Search by plate or owner" placeholder="{{ auth()->user()->role === 'enforcer' ? 'Search exact plate number' : 'Search plate number or owner name' }}">
-        <button class="btn secondary">Search vehicles</button>
+    <form class="filter-row record-filters" method="get" action="{{ route('vehicles.index') }}">
+        <label class="search-field" for="vehicle-search">
+            {{ auth()->user()->role === 'enforcer' ? 'Plate number' : 'Plate number or owner name' }}
+            <input id="vehicle-search" name="search" value="{{ $search }}" placeholder="{{ auth()->user()->role === 'enforcer' ? 'Enter the exact plate number' : 'Enter a plate number or name' }}">
+        </label>
+        <button class="btn primary">Search vehicles</button>
         @if($search)
             <a class="link" href="{{ route('vehicles.index') }}">Clear search</a>
         @endif
